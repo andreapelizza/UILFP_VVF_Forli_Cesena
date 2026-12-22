@@ -6,7 +6,10 @@
 <title>UIL FP VVF Forlì-Cesena – Invio PEC</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icon-256.png">
-<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="UIL FP VVF">
+<link rel="stylesheet" href="app.css">
 <meta name="theme-color" content="#002060">
 <style>
   :root{
@@ -104,7 +107,7 @@
   </div>
   <div class="bar"></div>
 </header>
-<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="formazione.html">Formazione</a><a href="corsi-2027.html">Corsi 2027</a><a href="area.html" aria-current="page">Area riservata</a></div></nav>
+<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a class="casa" href="index.html">Home</a><a href="formazione.html">Formazione</a><a href="corsi-2027.html">Corsi 2027</a><a href="area.html" aria-current="page">Area riservata</a></div></nav>
 
 <main class="wrap" id="att"><p role="status">Controllo l’accesso…</p></main>
 <main class="wrap" id="pec" hidden>
@@ -317,5 +320,6 @@
   renderRcpts(); update();
 })();
 </script>
+<script src="app.js"></script>
 </body>
 </html>

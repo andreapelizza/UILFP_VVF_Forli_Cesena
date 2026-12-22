@@ -3,7 +3,10 @@
 <title>UIL FP Vigili del Fuoco Forlì-Cesena</title>
 <meta name="description" content="Sito della Segreteria Provinciale UIL FP Vigili del Fuoco Forlì-Cesena.">
 <link rel="icon" href="img/icon-256.png">
-<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="UIL FP VVF">
+<link rel="stylesheet" href="app.css">
 <meta name="theme-color" content="#002060">
 <style>
 :root{color-scheme:light;--ink:#1b2233;--mut:#5d6678;--line:#d9dfea;--soft:#f4f6fa;--navy:#002060}
@@ -41,16 +44,18 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Calibri,Carlito,"Se
   </div>
   <div class="bar"></div>
 </header>
-<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="formazione.html">Formazione</a><a href="corsi-2027.html">Corsi 2027</a><a href="area.html">Area riservata</a></div></nav>
+<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a class="casa" href="index.html" aria-current="page">Home</a><a href="formazione.html">Formazione</a><a href="corsi-2027.html">Corsi 2027</a><a href="area.html">Area riservata</a></div></nav>
 <style>.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:34px}.g h3{font-size:25px;margin-bottom:8px}</style><main id="contenuto"><section class="band" id="top"><div class="in"><h2>UIL FP Vigili del Fuoco Forlì‑Cesena</h2><p>Informazioni e strumenti della Segreteria Provinciale.</p></div></section>
 <section class="band"><div class="in g">
 <div><h3>Formazione</h3><p class="j">Scadenze e documento della Direzione regionale sui corsi 2027.</p><div class="bs"><a class="bt pr" href="formazione.html">Vai alla formazione</a></div></div>
 <div><h3>Calendario corsi 2027</h3><p class="j">I 56 corsi della regione, con i posti assegnati al tuo Comando.</p><div class="bs"><a class="bt pr" href="corsi-2027.html">Apri il calendario</a></div></div>
 <div><h3>Area riservata</h3><p class="j">Per la Segreteria e lo staff. Si entra con email e password.</p><div class="bs"><a class="bt" href="area.html">Entra</a></div></div>
-</div></section></main>
+</div></section>
+<section class="band" id="installa" style="background:#e7f4ea"><div class="in"><h3 style="font-size:25px;margin-bottom:8px">Installa l’app sul telefono</h3><p class="j" style="max-width:66ch">L’icona va tra le tue app e le pagine già salvate si aprono anche senza rete. Non serve scaricare nulla dallo store.</p><div class="bs"><button class="bt pr" id="b-installa" type="button" style="font:inherit;font-weight:700;cursor:pointer">Installa l’app</button></div><p id="come" role="status" style="margin-top:12px;max-width:66ch" hidden></p></div></section></main>
 <style>footer{text-align:center;padding:18px 16px 28px;color:var(--mut);font-size:13px}footer img{width:260px;max-width:70%;height:auto;display:block;margin:0 auto 8px}</style>
 <footer>
   <img src="img/obiettivo-salute.jpg" alt="Obiettivo Salute">
   UIL FP Vigili del Fuoco · Forlì-Cesena
 </footer>
+<script src="app.js"></script>
 </body></html>

@@ -2,7 +2,10 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corsi VVF 2027</title>
 <link rel="icon" href="img/icon-256.png">
-<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="UIL FP VVF">
+<link rel="stylesheet" href="app.css">
 <meta name="theme-color" content="#002060">
 <meta name="claude:search" content="Calendario interattivo dei corsi 2027 dei Vigili del Fuoco dell’Emilia-Romagna. Si sceglie il Comando, si sfoglia per mese, anno o elenco e si tocca un corso per la scheda con date, sede, numero GIF e posti. Colori diversi per tipo di corso, intestazione UIL FP blu. Calendario formazione, programmazione didattica.">
 <style>
@@ -41,7 +44,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
   </div>
   <div class="bar"></div>
 </header>
-<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="formazione.html">Formazione</a><a href="corsi-2027.html" aria-current="page">Corsi 2027</a><a href="area.html">Area riservata</a></div></nav>
+<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a class="casa" href="index.html">Home</a><a href="formazione.html">Formazione</a><a href="corsi-2027.html" aria-current="page">Corsi 2027</a><a href="area.html">Area riservata</a></div></nav>
 <style>
 #top{background:var(--navy);color:#fff;padding-block:22px}#top h2{color:#fff;font-size:clamp(30px,5vw,42px);line-height:1.05}#top p{margin-top:8px;max-width:64ch}
 #f{display:grid;gap:14px}
@@ -298,4 +301,5 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{const o=['mese','
 addEventListener('hashchange',rotta);
 campi();draw();rotta();
 }
-</script></body></html>
+</script><script src="app.js"></script>
+</body></html>
