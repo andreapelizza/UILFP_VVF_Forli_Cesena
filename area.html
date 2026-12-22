@@ -44,18 +44,22 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Calibri,Carlito,"Se
 </header>
 <nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="formazione.html">Formazione</a><a href="corsi-2027.html">Corsi 2027</a><a href="area.html" aria-current="page">Area riservata</a></div></nav>
 <style>.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:34px}.g h3{font-size:25px;margin-bottom:8px}</style><style>.f{display:grid;gap:14px;max-width:460px}.f label{font-weight:700;display:block}.f input{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;border:1px solid #8a93a5;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}#cod{font-size:22px;letter-spacing:2px;text-transform:uppercase}button{font:inherit;cursor:pointer}button:disabled{opacity:.5}
+.f .mo{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}.f .mo input{width:22px;height:22px;margin:0;accent-color:var(--navy)}details summary{min-height:46px;cursor:pointer;font-weight:700;color:var(--navy);display:flex;align-items:center}
 .er{color:#a8116f;font-weight:700}.er:empty{display:none}[hidden]{display:none!important}.pe{border-bottom:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.pe div:first-child{flex:1 1 240px}.pe small{display:block;font-size:15px;color:var(--mut)}.pe .bs{margin:0}
 #esito{background:#e7f4ea;border-radius:8px;padding:18px;margin-top:20px}#esito b{display:block;font-size:clamp(24px,7vw,34px);letter-spacing:1px;color:var(--navy);margin:6px 0}.no{opacity:.65}</style>
 <main id="contenuto"><section class="band" id="top"><div class="in"><h2 id="tit">Area riservata</h2><p id="sot">Per la Segreteria e lo staff UIL FP VVF Forlì‑Cesena.</p></div></section>
 <section class="band" id="v-prep" hidden><div class="in"><p>L’area riservata è in preparazione.</p></div></section>
 <section class="band" id="v-att" hidden><div class="in"><p role="status">Controllo l’accesso…</p></div></section>
-<section class="band" id="v-in" hidden><div class="in"><form class="f" id="fi"><label for="cod">Il tuo codice personale<input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required></label><p class="er" id="ei" role="alert"></p><button class="bt pr" style="justify-content:center">Entra</button><p style="color:var(--mut);font-size:15px">Il dispositivo resta collegato per 30 giorni, o finché non esci. Se hai perso il codice, chiedine uno nuovo ad Andrea Pelizza.</p></form></div></section>
+<section class="band" id="v-in" hidden><div class="in"><form class="f" id="fi"><label for="em">Email<input id="em" type="email" autocomplete="username" maxlength="120" required></label><label for="pw">Password<input id="pw" type="password" autocomplete="current-password" maxlength="200" required></label><label class="mo"><input type="checkbox" data-mostra="pw">Mostra la password</label><p class="er" id="ei" role="alert"></p><button class="bt pr" style="justify-content:center">Entra</button></form>
+<p style="margin-top:22px"><button class="bt" id="vp" type="button">Primo accesso o password dimenticata</button></p></div></section>
+<section class="band" id="v-primo" hidden><div class="in"><form class="f" id="fp"><p>Inserisci il codice ricevuto da Andrea Pelizza e crea la tua password. Il codice vale una volta sola.</p><label for="cod">Codice<input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required></label><label for="em2">La tua email<input id="em2" type="email" autocomplete="username" maxlength="120" required></label><label for="pw2">Nuova password, almeno 10 caratteri<input id="pw2" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label><label class="mo"><input type="checkbox" data-mostra="pw2">Mostra la password</label><p style="color:var(--mut);font-size:15px">Usane una che non hai già su altri siti.</p><p class="er" id="epp" role="alert"></p><button class="bt pr" style="justify-content:center">Crea la password ed entra</button></form>
+<p style="margin-top:22px"><button class="bt" id="vi" type="button">Ho già la password</button></p></div></section>
 <section class="band" id="v-staff" hidden><div class="in"><p>L’accesso funziona. Qui troverai i contenuti riservati allo staff, che aggiungeremo in seguito.</p></div></section>
 <div id="v-admin" hidden><section class="band"><div class="in g"><div><h3>Invio nota via PEC</h3><p class="j">Prepara oggetto, testo e destinatari della PEC.</p><div class="bs"><a class="bt pr" href="pec.html">Prepara una PEC</a></div></div>
 <div><h3>Nuovo codice</h3><form class="f" id="fn"><label for="nome">Nome e cognome<input id="nome" maxlength="80" autocomplete="off" required></label><label for="mail">Email (facoltativa)<input id="mail" type="email" maxlength="120" autocomplete="off"></label><p class="er" id="en" role="alert"></p><button class="bt pr" style="justify-content:center">Crea il codice</button></form>
 <div id="esito" role="status" hidden></div></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="in"><h3 style="font-size:25px">Chi può entrare</h3><p class="er" id="ep" role="alert"></p><div id="lista"></div></div></section></div>
-<section class="band" id="v-esci" hidden style="padding-top:0"><div class="in"><div class="bs"><button class="bt" id="esci">Esci da questo dispositivo</button></div></div></section></main>
+<section class="band" id="v-esci" hidden style="padding-top:0"><div class="in"><div class="bs"><button class="bt" id="esci">Esci da questo dispositivo</button></div><details style="margin-top:16px"><summary>Cambia password</summary><form class="f" id="fc"><label for="pv">Password attuale<input id="pv" type="password" autocomplete="current-password" maxlength="200" required></label><label for="pn">Nuova password, almeno 10 caratteri<input id="pn" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label><p class="er" id="ec" role="alert"></p><p id="cok" role="status" hidden>Password cambiata. Gli altri dispositivi sono stati scollegati.</p><button class="bt pr" style="justify-content:center">Cambia password</button></form></details></div></section></main>
 <style>footer{text-align:center;padding:18px 16px 28px;color:var(--mut);font-size:13px}footer img{width:260px;max-width:70%;height:auto;display:block;margin:0 auto 8px}</style>
 <footer>
   <img src="img/obiettivo-salute.jpg" alt="Obiettivo Salute">
@@ -64,7 +68,7 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Calibri,Carlito,"Se
 <script src="area.js"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)}, V=['prep','att','in','staff','admin'];
+  var $=function(i){return document.getElementById(i)}, V=['prep','att','in','primo','staff','admin'];
   function el(t,p,f){var e=document.createElement(t);Object.assign(e,p||{});(f||[]).forEach(function(x){e.append(x)});return e}
   function vista(v){V.forEach(function(k){$('v-'+k).hidden=k!==v});$('v-esci').hidden=v!=='staff'&&v!=='admin'}
   function data(s){return s?s.split('-').reverse().join('/'):''}
@@ -73,16 +77,22 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Calibri,Carlito,"Se
   function occupa(f,s){Array.prototype.forEach.call(f.querySelectorAll('button'),function(b){b.disabled=s})}
   async function avvia(){
     if(!Area.pronto())return vista('prep');
+    if(location.hash==='#primo-accesso'){history.replaceState(null,'',location.pathname);return vista('primo')}
     if(!Area.dentro())return vista('in');
     vista('att');var r=await Area.chiama('io');if(r.ok)return dentro(r);vista('in');$('ei').textContent=r.testo}
-  $('fi').addEventListener('submit',async function(e){e.preventDefault();occupa(this,true);$('ei').textContent='';var r=await Area.chiama('entra',{codice:$('cod').value});occupa(this,false);if(r.ok){$('cod').value='';dentro(r)}else $('ei').textContent=r.testo});
+async function invia(e,f,err,azione,dati){e.preventDefault();occupa(f,true);$(err).textContent='';var r=await Area.chiama(azione,dati);occupa(f,false);if(!r.ok){$(err).textContent=r.testo;return}f.reset();Array.prototype.forEach.call(document.querySelectorAll('[data-mostra]'),function(c){$(c.dataset.mostra).type='password'});return r}
+  $('fi').addEventListener('submit',async function(e){var r=await invia(e,this,'ei','entra',{email:$('em').value,password:$('pw').value});if(r)dentro(r)});
+  $('fp').addEventListener('submit',async function(e){var r=await invia(e,this,'epp','attiva',{codice:$('cod').value,email:$('em2').value,password:$('pw2').value});if(r)dentro(r)});
+  $('fc').addEventListener('submit',async function(e){$('cok').hidden=true;var r=await invia(e,this,'ec','cambia',{vecchia:$('pv').value,password:$('pn').value});if(r)$('cok').hidden=false});
+  $('vp').addEventListener('click',function(){vista('primo');$('cod').focus()});$('vi').addEventListener('click',function(){vista('in');$('em').focus()});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mostra]'),function(c){c.addEventListener('change',function(){$(c.dataset.mostra).type=c.checked?'text':'password'})});
   $('esci').addEventListener('click',async function(){this.disabled=true;await Area.esci();this.disabled=false;$('esito').hidden=true;$('esito').textContent='';$('lista').textContent='';$('tit').textContent='Area riservata';$('sot').textContent='Per la Segreteria e lo staff UIL FP VVF Forlì‑Cesena.';vista('in')});
   function esito(r){
-    var link=location.href.split(/[?#]/)[0], t='Ciao '+r.nome.split(' ')[0]+',\nquesto è il tuo codice personale per l’area riservata UIL FP Vigili del Fuoco Forlì-Cesena:\n\n'+r.codice+'\n\nEntra da qui: '+link+'\n\nIl codice è solo tuo, non inoltrarlo.\n\nAndrea Pelizza';
+    var link=location.href.split(/[?#]/)[0], t='Ciao '+r.nome.split(' ')[0]+',\ncon questo codice crei la password per l’area riservata UIL FP Vigili del Fuoco Forlì-Cesena:\n\n'+r.codice+'\n\nApri questa pagina e scegli la tua password: '+link+'#primo-accesso\n\nIl codice vale una volta sola ed è solo tuo, non inoltrarlo.\n\nAndrea Pelizza';
     var cp=el('button',{className:'bt',type:'button',textContent:'Copia messaggio'});
     cp.addEventListener('click',async function(){try{await navigator.clipboard.writeText(t);cp.textContent='Copiato'}catch(e){cp.textContent='Copia non riuscita'}});
     var q=encodeURIComponent, box=$('esito');box.textContent='';
-    box.append(el('span',{textContent:'Codice di '+r.nome}),el('b',{textContent:r.codice}),el('span',{textContent:'Mandalo adesso: per sicurezza non sarà più visibile. Se si perde, ne crei uno nuovo.'}),
+    box.append(el('span',{textContent:'Codice di '+r.nome}),el('b',{textContent:r.codice}),el('span',{textContent:'Mandalo adesso: per sicurezza non sarà più visibile. Serve una volta sola, per creare la password.'}),
       el('div',{className:'bs'},[el('a',{className:'bt pr',textContent:'Email',href:'mailto:'+r.email+'?subject='+q('Codice area riservata UIL FP VVF Forlì-Cesena')+'&body='+q(t.replace(/\n/g,'\r\n'))}),el('a',{className:'bt',textContent:'WhatsApp',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+q(t)}),cp]));
     box.hidden=false;box.scrollIntoView({block:'center'})}
   $('fn').addEventListener('submit',async function(e){e.preventDefault();occupa(this,true);$('en').textContent='';var r=await Area.chiama('crea',{nome:$('nome').value,email:$('mail').value});occupa(this,false);if(fuori(r))return;if(!r.ok){$('en').textContent=r.testo;return}this.reset();esito(r);elenco()});
@@ -95,8 +105,8 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Calibri,Carlito,"Se
     r.persone.forEach(function(p){
       var fa=function(a){return async function(){var x=await Area.chiama(a,{id:p.id});if(fuori(x))return;if(x.codice)esito(x);await elenco();if(!x.ok)$('ep').textContent=x.testo}};
       var at=p.stato==='attivo';
-      L.append(el('div',{className:'pe'+(at?'':' no')},[el('div',{},[el('strong',{textContent:p.nome}),el('small',{textContent:(at?(p.ultimo?'Ultimo ingresso '+data(p.ultimo):'Mai entrato'):'Accesso revocato')+(p.email?', '+p.email:'')})]),
-        el('div',{className:'bs'},[azione('Nuovo codice','Conferma: il vecchio non varrà più',fa('rigenera'))].concat(at?[azione('Revoca','Conferma revoca',fa('revoca'))]:[]))]))})}
+      L.append(el('div',{className:'pe'+(at?'':' no')},[el('div',{},[el('strong',{textContent:p.nome}),el('small',{textContent:(at?(p.pronto?'Ultimo ingresso '+data(p.ultimo):'Deve ancora creare la password'):'Accesso revocato')+(p.email?', '+p.email:'')})]),
+        el('div',{className:'bs'},[azione('Nuovo codice','Conferma: dovrà rifare la password',fa('rigenera'))].concat(at?[azione('Revoca','Conferma revoca',fa('revoca'))]:[]))]))})}
   avvia();
 })();
 </script>
