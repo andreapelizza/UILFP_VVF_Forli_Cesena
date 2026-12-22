@@ -1,6 +1,14 @@
 // Installazione come app e avviso quando manca la rete.
 (function () {
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data !== 'nuova-versione' || document.getElementById('avviso-nuovo')) return;
+      var n = document.createElement('button'); n.id = 'avviso-nuovo'; n.type = 'button'; n.textContent = 'Pagina aggiornata: tocca per vederla';
+      n.addEventListener('click', function () { location.reload(); }); document.body.append(n);
+    });
+    navigator.serviceWorker.startMessages();
+  }
   var a = document.createElement('div'); a.id = 'avviso-rete'; a.setAttribute('role', 'status'); a.textContent = 'Sei senza rete: vedi l’ultima copia salvata.';
   a.hidden = navigator.onLine; document.body.append(a);
   addEventListener('offline', function () { a.hidden = false; }); addEventListener('online', function () { a.hidden = true; });

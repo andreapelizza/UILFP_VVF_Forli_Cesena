@@ -25,4 +25,4 @@ I dati sono nell'array `D` dello script: per una variazione di date o posti si m
 Nessun dato viene inviato a server esterni: le preferenze (ultimo protocollo, destinatari aggiunti) restano solo nel browser.
 
 ## App installabile
-`app.webmanifest`, `sw.js`, `app.js` e `app.css` rendono il sito installabile dal browser, senza APK. Le pagine si aggiornano da sole quando c'è rete. Se si aggiunge una pagina, inserirla in `BASE` dentro `sw.js` e aumentare il numero in `NOME`.
+`app.webmanifest`, `sw.js`, `app.js` e `app.css` rendono il sito installabile dal browser, senza APK. Le pagine si aprono subito dalla copia salvata e si aggiornano in sottofondo; se cambiano compare un avviso. Se si aggiunge una pagina, inserirla in `BASE` dentro `sw.js` e aumentare il numero in `NOME`.
