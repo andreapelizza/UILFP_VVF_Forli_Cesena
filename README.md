@@ -12,7 +12,10 @@ Ogni campo ha il pulsante **Copia** da incollare nella PEC Aruba; il pulsante **
 L'allegato (PDF firmato digitalmente) si aggiunge a mano.
 
 ## Formazione (`formazione.html`)
-Scadenze, calendario e documento ufficiale. `circolare-formazione-2027.html` è il testo integrale accessibile; `doc/attivita-formativa-2027.pdf` è la copia per consultazione, senza la firma autografa.
+Contiene Corsi, e dentro ogni anno (ora 2027): scadenze, calendario e documento ufficiale. `circolare-formazione-2027.html` è il testo integrale accessibile; `doc/attivita-formativa-2027.pdf` è la copia per consultazione, senza la firma autografa.
+
+## Iscriviti (`iscriviti.html`) e Convenzioni (`convenzioni.html`)
+Vantaggi della tessera, polizza inclusa, confronto fra le sigle e modulo di delega; convenzioni nazionali e locali. Dati controllati a dicembre 2026: ricontrollare massimali, scadenze e sconti almeno ogni sei mesi.
 
 ## Corsi 2027 (`corsi-2027.html`)
 I 56 corsi della programmazione didattica regionale 2027, in vista mese, anno o elenco. Toccando un corso si apre la scheda con posti, date e aggiunta al calendario; ogni scheda ha un link proprio (es. `corsi-2027.html#corso-038`).

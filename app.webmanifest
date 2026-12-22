@@ -2,7 +2,7 @@
   "id": "./",
   "name": "UIL FP Vigili del Fuoco Forlì-Cesena",
   "short_name": "UIL FP VVF",
-  "description": "Formazione, corsi 2027 e area riservata della Segreteria Provinciale.",
+  "description": "Formazione, iscrizione, convenzioni e area riservata della Segreteria Provinciale.",
   "lang": "it",
   "start_url": "./index.html",
   "scope": "./",
@@ -17,6 +17,7 @@
   "shortcuts": [
     { "name": "Corsi 2027", "url": "./corsi-2027.html", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] },
     { "name": "Formazione", "url": "./formazione.html", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] },
+    { "name": "Iscriviti", "url": "./iscriviti.html", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] },
     { "name": "Area riservata", "url": "./area.html", "icons": [{ "src": "img/app-192.png", "sizes": "192x192" }] }
   ]
 }
