@@ -2,7 +2,11 @@
 
 Strumenti della Segreteria Provinciale UIL FP VV.F. Forlì-Cesena, pubblicati con GitHub Pages.
 
-## Invio nota via PEC (`index.html`)
+## Area riservata (`area.html`, `area.js`)
+Si entra con un codice personale verificato da un servizio Google Apps Script, collegato a un Foglio Google privato. Il pannello di Pel crea, rigenera e revoca i codici. L'indirizzo del servizio è `URL_SERVIZIO` in `area.js`.
+Questo repo è pubblico: qui non vanno mai password, codici o dati riservati.
+
+## Invio nota via PEC (`pec.html`, solo area personale)
 Prepara una PEC per una nota sindacale: dati della nota (data, protocollo, oggetto), destinatari standard, oggetto e testo della PEC, nome del file PDF.
 Ogni campo ha il pulsante **Copia** da incollare nella PEC Aruba; il pulsante **Apri bozza** usa un link `mailto:`.
 L'allegato (PDF firmato digitalmente) si aggiunge a mano.
