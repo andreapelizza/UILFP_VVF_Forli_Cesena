@@ -4,10 +4,10 @@
 <link rel="icon" href="img/icon-256.png">
 <link rel="apple-touch-icon" href="img/icon-256.png">
 <meta name="theme-color" content="#002060">
-<meta name="claude:search" content="Calendario dei corsi 2027 dei Vigili del Fuoco dell'Emilia-Romagna, con periodi, sede, numero GIF e posti per Comando. Si filtra per Comando, sede, parola chiave e corsi conclusi. Intestazione UIL FP, fascia blu con la linea dell'anno per sede, poi elenco mese per mese. Calendario formazione, programmazione didattica.">
+<meta name="claude:search" content="Calendario interattivo dei corsi 2027 dei Vigili del Fuoco dell’Emilia-Romagna. Si sceglie il Comando, si sfoglia per mese, anno o elenco e si tocca un corso per la scheda con date, sede, numero GIF e posti. Colori diversi per tipo di corso, intestazione UIL FP blu. Calendario formazione, programmazione didattica.">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#1b2233;--mut:#5d6678;--line:#d9dfea;--soft:#f4f6fa;--navy:#002060;--hot:#a8116f;--sel:#8fd694}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
 .band{padding:28px max(5vw,16px)}.in{max-width:1160px;margin:auto}
 h1,h2,h3,p{margin:0}h2,h3{color:var(--navy)}h2{font-size:26px;line-height:1.15}.j{text-align:justify;hyphens:manual;text-wrap:pretty}
@@ -42,53 +42,66 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 </header>
 <nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="index.html">Invio PEC</a><a href="corsi-2027.html" aria-current=page>Corsi 2027</a></div></nav>
 <style>
-#top{background:var(--navy);color:#fff}#top h2{color:#fff;font-size:clamp(32px,6vw,46px);line-height:1.05}#top p{margin-top:10px;max-width:64ch}
-#g{margin-top:22px;position:relative}
-.mon,.lane{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center}
-.mon div,.tr{position:relative}.mon div{height:22px}.mon i{position:absolute;font-style:normal;font-size:13px}
-.lane b{font-size:13px}.tr{height:26px;border-top:1px solid #ffffff40}.tr.two{height:46px}
-.tr s{position:absolute;top:0;bottom:0;background:#ffffff1f}
-.tr button{position:absolute;height:18px;padding:0;border:0;background:#fff;background-clip:padding-box;border-right:1px solid transparent;border-radius:2px;cursor:pointer}
-.tr button.off{background-color:#ffffff4d}.tr button.on{background-color:var(--sel)}
-#cap{font-size:14px;margin-top:12px}
-@media(max-width:600px){.mon i:nth-child(even){display:none}}
+#top{background:var(--navy);color:#fff;padding-block:22px}#top h2{color:#fff;font-size:clamp(30px,5vw,42px);line-height:1.05}#top p{margin-top:8px;max-width:64ch}
+#f{display:grid;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.bt{min-height:44px;min-width:48px;padding:0 13px;border:1px solid #c5cddb;background:#fff;border-radius:8px;font-weight:700;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+[aria-pressed=true].k,.tabs [aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lb{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end}
+label{font-size:14px;font-weight:700;display:block;color:var(--mut)}label select,label input[type=search]{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;border:1px solid #c5cddb;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:400}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--navy)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--navy);cursor:pointer}summary::before{content:"+";width:22px;font-size:20px}details[open] summary::before{content:"–"}
+#lg button{padding:0 11px;font-size:15px;min-height:44px}#lg i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+#lg button[aria-pressed=true]{background:var(--c);color:var(--t);border-color:var(--c)}#lg button[aria-pressed=true] i{background:var(--t)}
+#n{font-size:19px;font-weight:700;line-height:1.3}
+.end{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 </style>
 <section class="band" id="top"><div class="in">
-<h2>Corsi VVF 2027, Emilia‑Romagna</h2>
-<p class="j">56 corsi per 1.053 discenti: 26 gestiti dalla Direzione regionale, 30 dai Comandi. Dalla nota della Direzione regionale prot. 43821 del 21 dicembre 2026.</p>
-<div id="g"></div>
-<p id="cap" class="j">Ogni blocco è un corso, sulla riga della sede che lo organizza: toccalo per aprirlo nell’elenco. Le fasce chiare sono le settimane ombreggiate nel calendario originale: festività e periodo estivo.</p>
+<h2>Corsi VVF 2027</h2>
+<p class="j">Programmazione regionale dell’Emilia‑Romagna: 56 corsi, 1.053 discenti. Scegli il tuo Comando e tocca un corso per vedere posti e dettagli.</p>
+</div></section>
+<section class="band" style="background:var(--soft);padding-block:20px"><div class="in" id="f">
+<div><p class="lb" id="lc">Il tuo Comando</p><div class="chips" id="ch" role="group" aria-labelledby="lc"></div></div>
+<details id="dt"><summary id="dts">Filtra per tipo di corso, sede o nome</summary><div style="display:grid;gap:14px;padding-top:8px">
+<div class="chips" id="lg" role="group" aria-label="Tipo di corso"></div>
+<div class="row"><label for="sd">Sede che organizza<select id="sd"></select></label><label for="q">Cerca corso o numero GIF<input type="search" id="q" placeholder="es. SO115, NBCR, 038"></label><label class="ck" for="pa"><input type="checkbox" id="pa">Nascondi corsi conclusi</label></div></div></details>
+<div class="end"><p id="n" aria-live="polite"></p><div class="chips"><button class="bt" id="nx"></button><button class="bt" id="rs">Azzera filtri</button></div></div>
 </div></section>
 <style>
-#f{display:grid;gap:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button,#cp{min-height:44px;min-width:48px;padding:0 13px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font-weight:600;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end}
-label{font-size:14px;font-weight:600;display:block}label select,label input[type=search]{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px;font-weight:400}
-.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--navy)}
-#n{font-size:20px;font-weight:600;line-height:1.3}
-.end{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-</style>
-<section class="band" style="background:var(--soft)"><div class="in" id="f">
-<div><p style="font-weight:600;margin-bottom:8px" id="lc">Posti assegnati a</p><div class="chips" id="ch" role="group" aria-labelledby="lc"></div></div>
-<div class="row"><label for="sd">Sede che organizza<select id="sd"></select></label><label for="q">Cerca corso o numero GIF<input type="search" id="q" placeholder="es. SO115, NBCR, 038"></label><label class="ck" for="pa"><input type="checkbox" id="pa">Nascondi corsi conclusi</label></div>
-<div class="end"><p id="n" aria-live="polite"></p><button id="cp">Copia elenco</button></div>
-</div></section>
-<style>
-.m{margin-bottom:34px}.m h2{padding-bottom:8px;border-bottom:3px solid var(--navy)}
-.c{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,440px);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;scroll-margin-top:16px}
-.c.hit{background:#e7f4ea}
-.c time{font-weight:600}.c h3{font-size:19px;line-height:1.25}.c small{font-size:14px;color:var(--mut);display:block}
-.c em{font-style:normal;font-size:14px;color:var(--hot);display:block}
-.p{display:grid;grid-template-columns:repeat(10,1fr);text-align:center}
-.p span{font-size:13px;color:var(--mut);padding:3px 0;border-radius:4px}.p b{display:block;font-size:17px;color:var(--ink)}.p .z b{color:var(--mut);font-weight:400}
-.p .me,.p .me b{background:var(--sel);color:#1a1516}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);max-width:460px;margin-bottom:20px}
+.tabs button{min-height:46px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer;margin-left:-1px}.tabs button:first-child{border-radius:8px 0 0 8px}.tabs button:last-child{border-radius:0 8px 8px 0}
+#ms{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+#ms button{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-weight:700;color:var(--navy);line-height:1.15;padding:4px 0}#ms small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+#ms button[aria-pressed=true]{background:var(--navy);color:#fff}#ms button[aria-pressed=true] small{color:#fff}#ms .no{background:var(--soft)}
+.mh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin:18px 0 10px}.mh h3{font-size:26px}.mh .bt{padding:0;font-size:24px}
+.w{border-top:1px solid var(--line);padding:8px 0 12px}.d5{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:14px}
+.d5 b{font-size:17px;display:block;line-height:1.3}.d5 .o{color:#8a93a5}.d5 .td b{background:var(--navy);color:#fff;border-radius:8px}
+.dn{font-weight:700;color:var(--mut);padding-bottom:4px}
+.e{width:100%;min-height:46px;margin-top:6px;border:0;border-radius:8px;background:var(--c);color:var(--t);display:flex;align-items:center;gap:10px;padding:6px 12px;text-align:left;cursor:pointer;line-height:1.2}
+.e:hover{filter:brightness(1.08)}.e span{flex:1}.e small{display:block;font-size:14px}.e em{font-style:normal;font-weight:700;text-align:right;font-size:15px;flex:none}
+.pz{margin-top:6px;border-radius:8px;padding:9px 12px;color:var(--mut);font-size:15px;background:repeating-linear-gradient(135deg,#f4f6fa 0 8px,#e9edf5 8px 16px)}
+.vu{padding:10px 0 2px;color:var(--mut);font-size:15px}
+@media(max-width:700px){#ms{grid-template-columns:repeat(6,1fr)}}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+#g{min-width:1120px;padding:6px 10px 10px 0;position:relative}
+.mon,.lane{display:grid;grid-template-columns:50px 1fr}.lane b,.mon span{position:sticky;left:0;z-index:2;background:#fff;padding-left:12px;display:flex;align-items:center;font-size:15px;color:var(--navy)}
+.mon div,.tr{position:relative}.mon div{height:26px}.mon button{position:absolute;border:0;background:none;padding:0;font-weight:700;color:var(--navy);height:26px;cursor:pointer}
+.tr{height:40px;border-top:1px solid var(--line)}.tr.two{height:76px}.tr s{position:absolute;top:0;bottom:0;background:#e9edf5}
+.tr button{position:absolute;height:32px;border:0;border-right:2px solid transparent;background:var(--c);background-clip:padding-box;border-radius:5px;padding:0;cursor:pointer}.tr button.off{opacity:.13}
+.m{margin-bottom:30px}.m h3{font-size:24px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+.c{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,430px);gap:4px 18px;padding:12px 8px;border:0;border-bottom:1px solid var(--line);align-items:center;width:100%;background:none;text-align:left;cursor:pointer}.c:hover{background:var(--soft)}
+.c strong{font-size:18px;display:flex;align-items:center;gap:8px;color:var(--navy)}.c strong i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}.c small{font-size:14px;color:var(--mut)}
+.p{display:grid;grid-template-columns:repeat(10,1fr);text-align:center}.p span{font-size:13px;color:var(--mut);padding:3px 0;border-radius:5px}.p b{display:block;font-size:17px;color:var(--ink)}.p .z b{color:var(--mut);font-weight:400}.p .me,.p .me b{background:var(--sel);color:#12240f}
 .gr{font-size:14px;color:var(--mut)}
-.st{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}
 @media(max-width:860px){.c{grid-template-columns:minmax(0,1fr)}}
-#em{padding:20px 0}
 </style>
-<main class="band"><div class="in"><div id="l"></div><p id="em" hidden>Nessun corso con questi filtri.</p></div></main>
+<main class="band" style="padding-block:22px"><div class="in">
+<div class="tabs" role="tablist" aria-label="Vista"><button role="tab" data-v="mese">Mese</button><button role="tab" data-v="anno">Anno</button><button role="tab" data-v="elenco">Elenco</button></div>
+<div id="v-mese"><div id="ms" role="group" aria-label="Mesi"></div><div class="mh"><button class="bt" id="mp" aria-label="Mese precedente">‹</button><h3 id="mt" aria-live="polite"></h3><button class="bt" id="mn" aria-label="Mese successivo">›</button></div><div id="mc"></div></div>
+<div id="v-anno"><p class="gr j" style="margin-bottom:10px">Una riga per ogni sede che organizza. Tocca un blocco per aprire il corso, il nome di un mese per vederlo in dettaglio. Scorri di lato per tutto l’anno.</p><div class="scroll" id="gs" tabindex="0" aria-label="Calendario annuale per sede"><div id="g"></div></div></div>
+<div id="v-elenco"><div style="margin-bottom:14px"><button class="bt" id="cp">Copia elenco</button></div><div id="l"></div><p id="em">Nessun corso con questi filtri.</p></div>
+</div></main>
 <style>
 .b{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center;padding:4px 0}.b i{display:block;height:22px;background:var(--navy)}.b.me i{background:#2e8b3d}.b b{text-align:right}
 .two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px}.two2 p{margin-top:10px}
@@ -99,81 +112,188 @@ label{font-size:14px;font-weight:600;display:block}label select,label input[type
 <p class="j">Per due corsi di ottobre il calendario annuale e le tabelle per sede sono invertiti. Qui è riportata la sede delle tabelle, dove compare il numero GIF.</p>
 <p class="j"><b>AER3 MOD., 11–15 ottobre:</b> Forlì‑Cesena nelle tabelle, Parma nel calendario.</p>
 <p class="j"><b>EST.AEROP., 25–29 ottobre:</b> Parma nelle tabelle, Forlì‑Cesena nel calendario.</p>
-<p class="gr j">I numeri GIF iniziano con 2026 anche se i corsi sono del 2027: sono trascritti come nell’originale. La Direzione centrale per la formazione può ancora modificare il programma in fase di approvazione.</p></div>
+<p class="gr j">Dati dalla nota della Direzione regionale prot. 43821 del 21 dicembre 2026. I numeri GIF iniziano con 2026 anche se i corsi sono del 2027: sono trascritti come nell’originale. La Direzione centrale per la formazione può ancora modificare il programma in fase di approvazione.</p></div>
 </div></section>
 <style>footer{text-align:center;padding:18px 16px 28px;color:var(--mut);font-size:13px}footer img{width:260px;max-width:70%;height:auto;display:block;margin:0 auto 8px}</style>
 <footer>
   <img src="img/obiettivo-salute.jpg" alt="Obiettivo Salute">
   FP Vigili del Fuoco rappresentativa della UIL PA Vigili del Fuoco · Forlì-Cesena
 </footer>
+
+<style>
+dialog{border:0;padding:0;width:min(560px,100%);max-width:none;max-height:92dvh;border-radius:14px;color:var(--ink);background:#fff;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#001233a6}@media(max-width:640px){dialog{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}}
+.dh{background:var(--c);color:var(--t);padding:16px 18px;display:grid;grid-template-columns:1fr 44px;gap:10px}.dh h2{color:inherit;font-size:28px}.dh button{width:44px;height:44px;border:0;border-radius:8px;background:#ffffff40;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.db{padding:16px 18px 20px;display:grid;gap:16px}.db dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 10px}.db dt{color:var(--mut)}.db dd{margin:0;font-weight:700}
+.mine{background:#e7f4ea;border-radius:8px;padding:10px 14px;font-size:17px}.mine b{font-size:24px}.wa{color:var(--hot);font-size:15px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+<dialog id="dg" aria-labelledby="dn"></dialog>
 <script>
 {
-const D=[{"g":"2026EMI001","n":"SO115","s":"RAVENNA","a":"2027-01-18","z":"2027-01-22","d":12,"p":[0,0,0,4,0,0,0,4,0,4]},{"g":"2026EMI002","n":"LPG Light","s":"DIREMI","a":"2027-01-18","z":"2027-01-22","d":20,"p":[0,3,2,2,3,2,2,2,2,2]},{"g":"2026EMI003","n":"SAF BASICO","s":"DIREMI","a":"2027-01-18","z":"2027-02-05","d":15,"p":null},{"g":"2026EMI004","n":"SALVAMENTO NUOTO","s":"DIREMI","a":"2027-01-25","z":"2027-02-05","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI005","n":"RADIOMETRIA","s":"PIACENZA","a":"2027-01-25","z":"2027-01-29","d":15,"p":[0,2,1,1,1,2,5,1,1,1]},{"g":"2026EMI006","n":"I cat SOCC","s":"FERRARA","a":"2027-02-01","z":"2027-02-05","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI007","n":"ANT. NAVALE","s":"DIREMI","a":"2027-02-08","z":"2027-02-12","d":12,"p":[0,0,3,2,0,0,0,4,0,3]},{"g":"2026EMI008","n":"2 CAT TER","s":"FERRARA","a":"2027-02-08","z":"2027-02-19","d":36,"p":[0,4,4,4,4,4,4,4,4,4]},{"g":"2026EMI009","n":"P.I. MOD.1-2","s":"DIREMI","a":"2027-02-15","z":"2027-02-19","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI046","n":"CFBT","s":"DIREMI","a":"2027-02-15","z":"2027-02-19","d":12,"p":[0,2,1,1,2,1,2,1,1,1]},{"g":"2026EMI010","n":"LPG Light","s":"DIREMI","a":"2027-02-22","z":"2027-02-26","d":21,"p":[0,3,3,2,3,2,2,2,2,2]},{"g":"2026EMI011","n":"TAS2","s":"DIREMI","a":"2027-02-22","z":"2027-03-05","d":20,"p":null},{"g":"2026EMI012","n":"3 CAT TER","s":"REGGIO EMILIA","a":"2027-03-01","z":"2027-03-05","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},{"g":"2026EMI013","n":"NBCR 2","s":"BOLOGNA","a":"2027-03-08","z":"2027-03-19","d":14,"p":[0,2,1,2,2,1,2,2,1,1]},{"g":"2026EMI014","n":"INFORM. BASE","s":"DIREMI","a":"2027-03-08","z":"2027-03-12","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI015","n":"LPG Light","s":"DIREMI","a":"2027-03-22","z":"2027-03-26","d":21,"p":[0,3,2,3,3,2,2,2,2,2]},{"g":"2026EMI016","n":"PAT. ANFIBI","s":"DIREMI","a":"2027-04-05","z":"2027-04-09","d":12,"p":[0,4,4,0,0,0,4,0,0,0]},{"g":"2026EMI017","n":"I cat SOCC","s":"PARMA","a":"2027-04-12","z":"2027-04-16","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI018","n":"NAUT 1","s":"RIMINI","a":"2027-04-12","z":"2027-04-23","d":16,"p":[0,2,2,2,1,2,2,2,1,2]},{"g":"2026EMI019","n":"LPG Light","s":"DIREMI","a":"2027-04-19","z":"2027-04-23","d":21,"p":[0,3,2,2,3,3,2,2,2,2]},{"g":"2026EMI020","n":"ADR","s":"DIREMI","a":"2027-04-26","z":"2027-04-30","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI021","n":"SO115","s":"BOLOGNA","a":"2027-05-03","z":"2027-05-07","d":12,"p":[0,8,0,0,4,0,0,0,0,0]},{"g":"2026EMI022","n":"4 CAT TER","s":"MODENA","a":"2027-05-10","z":"2027-05-21","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},{"g":"2026EMI023","n":"ANT. NAVALE","s":"DIREMI","a":"2027-05-10","z":"2027-05-14","d":12,"p":[0,0,3,3,0,0,0,4,0,2]},{"g":"2026EMI024","n":"AER3 MOD.","s":"FORLI' CESENA","a":"2027-05-17","z":"2027-05-21","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},{"g":"2026EMI025","n":"LPG Light","s":"DIREMI","a":"2027-05-17","z":"2027-05-21","d":21,"p":[0,3,2,3,3,2,2,2,2,2]},{"g":"2026EMI026","n":"EST. AG","s":"REGGIO EMILIA","a":"2027-05-24","z":"2027-05-28","d":16,"p":[0,4,0,0,0,4,0,4,4,0]},{"g":"2026EMI027","n":"PWC","s":"RIMINI","a":"2027-05-24","z":"2027-05-28","d":12,"p":null},{"g":"2026EMI028","n":"TAS1","s":"DIREMI","a":"2027-06-07","z":"2027-06-11","d":20,"p":[0,4,2,2,2,2,2,2,2,2]},{"g":"2026EMI029","n":"EST.AEROP.","s":"PARMA","a":"2027-06-07","z":"2027-06-11","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},{"g":"2026EMI030","n":"P.I.MOD. 3-4","s":"DIREMI","a":"2027-06-14","z":"2027-06-18","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI031","n":"SO115","s":"FERRARA","a":"2027-06-14","z":"2027-06-18","d":12,"p":[0,8,4,0,0,0,0,0,0,0]},{"g":"2026EMI032","n":"LPG Light","s":"DIREMI","a":"2027-06-21","z":"2027-06-25","d":21,"p":[0,3,2,2,3,2,3,2,2,2]},{"g":"2026EMI033","n":"EST. AS","s":"RAVENNA","a":"2027-06-21","z":"2027-06-25","d":36,"p":[0,4,4,4,4,4,4,4,4,4]},{"g":"2026EMI034","n":"LPG Light","s":"DIREMI","a":"2027-09-20","z":"2027-09-24","d":21,"p":[0,3,2,2,3,2,2,3,2,2]},{"g":"2026EMI035","n":"NAUT II","s":"RIMINI","a":"2027-09-20","z":"2027-10-01","d":15,"p":[0,2,2,2,1,1,2,2,1,2]},{"g":"2026EMI036","n":"SO115","s":"PIACENZA","a":"2027-09-20","z":"2027-09-24","d":12,"p":[0,0,0,0,0,4,4,0,4,0]},{"g":"2026EMI037","n":"AER.SIM","s":"BOLOGNA","a":"2027-09-27","z":"2027-10-01","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},{"g":"2026EMI038","n":"I cat SOCC","s":"FORLI' CESENA","a":"2027-09-27","z":"2027-10-01","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI039","n":"SFA","s":"DIREMI","a":"2027-10-11","z":"2027-10-22","d":12,"p":null},{"g":"2026EMI040","n":"AER3 MOD.","s":"FORLI' CESENA","a":"2027-10-11","z":"2027-10-15","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},{"g":"2026EMI041","n":"EST. AG","s":"MODENA","a":"2027-10-11","z":"2027-10-15","d":20,"p":[0,0,4,4,4,0,4,0,0,4]},{"g":"2026EMI042","n":"NBCR 2","s":"BOLOGNA","a":"2027-10-18","z":"2027-10-29","d":14,"p":[0,2,2,1,1,2,2,1,1,2]},{"g":"2026EMI043","n":"ANT. NAVALE","s":"DIREMI","a":"2027-10-18","z":"2027-10-22","d":12,"p":[0,0,2,3,0,0,0,4,0,3]},{"g":"2026EMI044","n":"EST.AEROP.","s":"PARMA","a":"2027-10-25","z":"2027-10-29","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},{"g":"2026EMI045","n":"ANT. NAVALE","s":"DIREMI","a":"2027-11-08","z":"2027-11-12","d":12,"p":[0,0,2,3,0,0,0,4,0,3]},{"g":"2026EMI047","n":"3 CAT TER","s":"MODENA","a":"2027-11-08","z":"2027-11-12","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},{"g":"2026EMI048","n":"LPG Light","s":"DIREMI","a":"2027-11-15","z":"2027-11-19","d":21,"p":[0,3,2,2,3,2,2,2,3,2]},{"g":"2026EMI049","n":"P.I. MOD. 5-8","s":"DIREMI","a":"2027-11-15","z":"2027-11-19","d":20,"p":[0,3,2,2,3,2,2,2,2,2]},{"g":"2026EMI050","n":"4 CAT TER","s":"RAVENNA","a":"2027-11-15","z":"2027-11-26","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},{"g":"2026EMI051","n":"RADIOMETRIA","s":"BOLOGNA","a":"2027-11-22","z":"2027-11-26","d":15,"p":[0,4,1,2,1,1,1,2,1,2]},{"g":"2026EMI052","n":"Applicativi base","s":"DIREMI","a":"2027-11-29","z":"2027-12-03","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},{"g":"2026EMI053","n":"EST. AS","s":"REGGIO EMILIA","a":"2027-11-29","z":"2027-12-03","d":36,"p":[0,4,4,4,4,4,4,4,4,4]},{"g":"2026EMI054","n":"PG","s":"PIACENZA","a":"2027-11-29","z":"2027-12-03","d":19,"p":[0,3,2,2,2,2,2,2,2,2]},{"g":"2026EMI055","n":"LPG Light","s":"DIREMI","a":"2027-12-13","z":"2027-12-17","d":21,"p":[0,3,2,2,3,2,2,2,2,3]},{"g":"2026EMI056","n":"I cat SOCC","s":"FERRARA","a":"2027-12-13","z":"2027-12-17","d":36,"p":[0,4,4,4,4,4,4,4,4,4]}];
+const D=[{"g":"2026EMI001","n":"SO115","s":"RAVENNA","a":"2027-01-18","z":"2027-01-22","d":12,"p":[0,0,0,4,0,0,0,4,0,4]},
+{"g":"2026EMI002","n":"LPG Light","s":"DIREMI","a":"2027-01-18","z":"2027-01-22","d":20,"p":[0,3,2,2,3,2,2,2,2,2]},
+{"g":"2026EMI003","n":"SAF BASICO","s":"DIREMI","a":"2027-01-18","z":"2027-02-05","d":15,"p":null},
+{"g":"2026EMI004","n":"SALVAMENTO NUOTO","s":"DIREMI","a":"2027-01-25","z":"2027-02-05","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI005","n":"RADIOMETRIA","s":"PIACENZA","a":"2027-01-25","z":"2027-01-29","d":15,"p":[0,2,1,1,1,2,5,1,1,1]},
+{"g":"2026EMI006","n":"I cat SOCC","s":"FERRARA","a":"2027-02-01","z":"2027-02-05","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI007","n":"ANT. NAVALE","s":"DIREMI","a":"2027-02-08","z":"2027-02-12","d":12,"p":[0,0,3,2,0,0,0,4,0,3]},
+{"g":"2026EMI008","n":"2 CAT TER","s":"FERRARA","a":"2027-02-08","z":"2027-02-19","d":36,"p":[0,4,4,4,4,4,4,4,4,4]},
+{"g":"2026EMI009","n":"P.I. MOD.1-2","s":"DIREMI","a":"2027-02-15","z":"2027-02-19","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI046","n":"CFBT","s":"DIREMI","a":"2027-02-15","z":"2027-02-19","d":12,"p":[0,2,1,1,2,1,2,1,1,1]},
+{"g":"2026EMI010","n":"LPG Light","s":"DIREMI","a":"2027-02-22","z":"2027-02-26","d":21,"p":[0,3,3,2,3,2,2,2,2,2]},
+{"g":"2026EMI011","n":"TAS2","s":"DIREMI","a":"2027-02-22","z":"2027-03-05","d":20,"p":null},
+{"g":"2026EMI012","n":"3 CAT TER","s":"REGGIO EMILIA","a":"2027-03-01","z":"2027-03-05","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},
+{"g":"2026EMI013","n":"NBCR 2","s":"BOLOGNA","a":"2027-03-08","z":"2027-03-19","d":14,"p":[0,2,1,2,2,1,2,2,1,1]},
+{"g":"2026EMI014","n":"INFORM. BASE","s":"DIREMI","a":"2027-03-08","z":"2027-03-12","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI015","n":"LPG Light","s":"DIREMI","a":"2027-03-22","z":"2027-03-26","d":21,"p":[0,3,2,3,3,2,2,2,2,2]},
+{"g":"2026EMI016","n":"PAT. ANFIBI","s":"DIREMI","a":"2027-04-05","z":"2027-04-09","d":12,"p":[0,4,4,0,0,0,4,0,0,0]},
+{"g":"2026EMI017","n":"I cat SOCC","s":"PARMA","a":"2027-04-12","z":"2027-04-16","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI018","n":"NAUT 1","s":"RIMINI","a":"2027-04-12","z":"2027-04-23","d":16,"p":[0,2,2,2,1,2,2,2,1,2]},
+{"g":"2026EMI019","n":"LPG Light","s":"DIREMI","a":"2027-04-19","z":"2027-04-23","d":21,"p":[0,3,2,2,3,3,2,2,2,2]},
+{"g":"2026EMI020","n":"ADR","s":"DIREMI","a":"2027-04-26","z":"2027-04-30","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI021","n":"SO115","s":"BOLOGNA","a":"2027-05-03","z":"2027-05-07","d":12,"p":[0,8,0,0,4,0,0,0,0,0]},
+{"g":"2026EMI022","n":"4 CAT TER","s":"MODENA","a":"2027-05-10","z":"2027-05-21","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},
+{"g":"2026EMI023","n":"ANT. NAVALE","s":"DIREMI","a":"2027-05-10","z":"2027-05-14","d":12,"p":[0,0,3,3,0,0,0,4,0,2]},
+{"g":"2026EMI024","n":"AER3 MOD.","s":"FORLI' CESENA","a":"2027-05-17","z":"2027-05-21","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},
+{"g":"2026EMI025","n":"LPG Light","s":"DIREMI","a":"2027-05-17","z":"2027-05-21","d":21,"p":[0,3,2,3,3,2,2,2,2,2]},
+{"g":"2026EMI026","n":"EST. AG","s":"REGGIO EMILIA","a":"2027-05-24","z":"2027-05-28","d":16,"p":[0,4,0,0,0,4,0,4,4,0]},
+{"g":"2026EMI027","n":"PWC","s":"RIMINI","a":"2027-05-24","z":"2027-05-28","d":12,"p":null},
+{"g":"2026EMI028","n":"TAS1","s":"DIREMI","a":"2027-06-07","z":"2027-06-11","d":20,"p":[0,4,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI029","n":"EST.AEROP.","s":"PARMA","a":"2027-06-07","z":"2027-06-11","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},
+{"g":"2026EMI030","n":"P.I.MOD. 3-4","s":"DIREMI","a":"2027-06-14","z":"2027-06-18","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI031","n":"SO115","s":"FERRARA","a":"2027-06-14","z":"2027-06-18","d":12,"p":[0,8,4,0,0,0,0,0,0,0]},
+{"g":"2026EMI032","n":"LPG Light","s":"DIREMI","a":"2027-06-21","z":"2027-06-25","d":21,"p":[0,3,2,2,3,2,3,2,2,2]},
+{"g":"2026EMI033","n":"EST. AS","s":"RAVENNA","a":"2027-06-21","z":"2027-06-25","d":36,"p":[0,4,4,4,4,4,4,4,4,4]},
+{"g":"2026EMI034","n":"LPG Light","s":"DIREMI","a":"2027-09-20","z":"2027-09-24","d":21,"p":[0,3,2,2,3,2,2,3,2,2]},
+{"g":"2026EMI035","n":"NAUT II","s":"RIMINI","a":"2027-09-20","z":"2027-10-01","d":15,"p":[0,2,2,2,1,1,2,2,1,2]},
+{"g":"2026EMI036","n":"SO115","s":"PIACENZA","a":"2027-09-20","z":"2027-09-24","d":12,"p":[0,0,0,0,0,4,4,0,4,0]},
+{"g":"2026EMI037","n":"AER.SIM","s":"BOLOGNA","a":"2027-09-27","z":"2027-10-01","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},
+{"g":"2026EMI038","n":"I cat SOCC","s":"FORLI' CESENA","a":"2027-09-27","z":"2027-10-01","d":18,"p":[0,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI039","n":"SFA","s":"DIREMI","a":"2027-10-11","z":"2027-10-22","d":12,"p":null},
+{"g":"2026EMI040","n":"AER3 MOD.","s":"FORLI' CESENA","a":"2027-10-11","z":"2027-10-15","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},
+{"g":"2026EMI041","n":"EST. AG","s":"MODENA","a":"2027-10-11","z":"2027-10-15","d":20,"p":[0,0,4,4,4,0,4,0,0,4]},
+{"g":"2026EMI042","n":"NBCR 2","s":"BOLOGNA","a":"2027-10-18","z":"2027-10-29","d":14,"p":[0,2,2,1,1,2,2,1,1,2]},
+{"g":"2026EMI043","n":"ANT. NAVALE","s":"DIREMI","a":"2027-10-18","z":"2027-10-22","d":12,"p":[0,0,2,3,0,0,0,4,0,3]},
+{"g":"2026EMI044","n":"EST.AEROP.","s":"PARMA","a":"2027-10-25","z":"2027-10-29","d":16,"p":[0,4,0,4,0,4,0,0,0,4]},
+{"g":"2026EMI045","n":"ANT. NAVALE","s":"DIREMI","a":"2027-11-08","z":"2027-11-12","d":12,"p":[0,0,2,3,0,0,0,4,0,3]},
+{"g":"2026EMI047","n":"3 CAT TER","s":"MODENA","a":"2027-11-08","z":"2027-11-12","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},
+{"g":"2026EMI048","n":"LPG Light","s":"DIREMI","a":"2027-11-15","z":"2027-11-19","d":21,"p":[0,3,2,2,3,2,2,2,3,2]},
+{"g":"2026EMI049","n":"P.I. MOD. 5-8","s":"DIREMI","a":"2027-11-15","z":"2027-11-19","d":20,"p":[0,3,2,2,3,2,2,2,2,2]},
+{"g":"2026EMI050","n":"4 CAT TER","s":"RAVENNA","a":"2027-11-15","z":"2027-11-26","d":27,"p":[0,3,3,3,3,3,3,3,3,3]},
+{"g":"2026EMI051","n":"RADIOMETRIA","s":"BOLOGNA","a":"2027-11-22","z":"2027-11-26","d":15,"p":[0,4,1,2,1,1,1,2,1,2]},
+{"g":"2026EMI052","n":"Applicativi base","s":"DIREMI","a":"2027-11-29","z":"2027-12-03","d":20,"p":[2,2,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI053","n":"EST. AS","s":"REGGIO EMILIA","a":"2027-11-29","z":"2027-12-03","d":36,"p":[0,4,4,4,4,4,4,4,4,4]},
+{"g":"2026EMI054","n":"PG","s":"PIACENZA","a":"2027-11-29","z":"2027-12-03","d":19,"p":[0,3,2,2,2,2,2,2,2,2]},
+{"g":"2026EMI055","n":"LPG Light","s":"DIREMI","a":"2027-12-13","z":"2027-12-17","d":21,"p":[0,3,2,2,3,2,2,2,2,3]},
+{"g":"2026EMI056","n":"I cat SOCC","s":"FERRARA","a":"2027-12-13","z":"2027-12-17","d":36,"p":[0,4,4,4,4,4,4,4,4,4]}];
+// Tipi di corso: [nome, colore, testo, corsi]. Per cambiare un colore basta modificarlo qui.
+const F={
+ pat:['Patenti ed estensioni','#b8500a','#fff',['I cat SOCC','2 CAT TER','3 CAT TER','4 CAT TER','EST. AG','EST. AS','PAT. ANFIBI']],
+ acq:['Nautica e acqua','#0b6fb0','#fff',['NAUT 1','NAUT II','PWC','SALVAMENTO NUOTO','SFA']],
+ nav:['Antincendio navale','#6d4bb8','#fff',['ANT. NAVALE']],
+ aer:['Aeroportuale','#7fd0e0','#06303a',['AER3 MOD.','AER.SIM','EST.AEROP.']],
+ nbc:['NBCR e radiometria','#f5c800','#2b2400',['NBCR 2','RADIOMETRIA']],
+ so:['SO115','#a8116f','#fff',['SO115']],
+ lpg:['LPG Light','#27803a','#fff',['LPG Light']],
+ tas:['TAS','#b5d65a','#222d05',['TAS1','TAS2']],
+ saf:['SAF','#00564a','#fff',['SAF BASICO']],
+ pi:['P.I.','#5d6678','#fff',['P.I. MOD.1-2','P.I.MOD. 3-4','P.I. MOD. 5-8']],
+ inf:['Informatica','#b9c5da','#14213d',['INFORM. BASE','Applicativi base']],
+ alt:['ADR, CFBT, PG','#7a4a2b','#fff',['ADR','CFBT','PG']]};
 const K=['DIR','BO','FE','FC','MO','PR','PC','RA','RE','RN'];
-const N={DIR:'Direzione',BO:'Bologna',FE:'Ferrara',FC:'Forlì-Cesena',MO:'Modena',PR:'Parma',PC:'Piacenza',RA:'Ravenna',RE:'Reggio Emilia',RN:'Rimini'};
+const N={DIR:'Direzione',BO:'Bologna',FE:'Ferrara',FC:'Forlì‑Cesena',MO:'Modena',PR:'Parma',PC:'Piacenza',RA:'Ravenna',RE:'Reggio Emilia',RN:'Rimini'};
 const S={DIREMI:'DIR',BOLOGNA:'BO',FERRARA:'FE',"FORLI' CESENA":'FC',MODENA:'MO',PARMA:'PR',PIACENZA:'PC',RAVENNA:'RA','REGGIO EMILIA':'RE',RIMINI:'RN'};
 const sede=k=>k==='DIR'?'Direzione regionale':N[k];
-const MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const PAUSE=[['2027-01-04','2027-01-08','Capodanno'],['2027-03-29','2027-04-02','Pasqua'],['2027-05-31','2027-06-04','Festa della Repubblica'],['2027-06-28','2027-09-03','periodo estivo'],['2027-10-04','2027-10-08',''],['2027-11-01','2027-11-05','1° novembre'],['2027-12-06','2027-12-10','8 dicembre'],['2027-12-20','2027-12-31','Natale, S. Stefano e Capodanno']];
-const VER={'2026EMI040':'Il calendario annuale indica Parma','2026EMI044':'Il calendario annuale indica Forlì-Cesena'};
-const $=i=>document.getElementById(i);
-const dd=s=>+s.slice(8),mo=s=>+s.slice(5,7)-1;
-const per=(a,z)=>mo(a)===mo(z)?`${dd(a)}–${dd(z)} ${MM[mo(a)].slice(0,3)}`:`${dd(a)} ${MM[mo(a)].slice(0,3)} – ${dd(z)} ${MM[mo(z)].slice(0,3)}`;
-const T0=Date.UTC(2027,0,4),W=364*864e5,x=s=>(Date.UTC(2027,mo(s),dd(s))-T0)/W*100,w=(a,z)=>x(z)-x(a)+300/364;
-D.forEach(c=>c.k=S[c.s]);
+const MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],GG=['lun','mar','mer','gio','ven'];
+const PAUSE=[['2027-01-04','2027-01-08','Capodanno'],['2027-03-29','2027-04-02','Pasqua'],['2027-05-31','2027-06-04','Festa della Repubblica'],['2027-06-28','2027-09-03','periodo estivo'],['2027-10-04','2027-10-08',''],['2027-11-01','2027-11-05','1° novembre'],['2027-12-06','2027-12-10','8 dicembre'],['2027-12-20','2027-12-31','festività natalizie']];
+const VER={'2026EMI040':'Sede da verificare: il calendario annuale indica Parma.','2026EMI044':'Sede da verificare: il calendario annuale indica Forlì‑Cesena.'};
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q),up=s=>s[0].toUpperCase()+s.slice(1);
+const SITO=!!document.querySelector('.nv');
+const dd=s=>+s.slice(8),mo=s=>+s.slice(5,7)-1,DAY=864e5,t=s=>Date.UTC(+s.slice(0,4),mo(s),dd(s)),iso=n=>new Date(n).toISOString().slice(0,10);
+const m3=s=>MM[mo(s)].slice(0,3);
+const per=(a,z)=>mo(a)===mo(z)?`${dd(a)}–${dd(z)} ${m3(a)}`:`${dd(a)} ${m3(a)} – ${dd(z)} ${m3(z)}`;
+const lungo=(a,z)=>mo(a)===mo(z)?`da lunedì ${dd(a)} a venerdì ${dd(z)} ${MM[mo(a)]}`:`da lunedì ${dd(a)} ${MM[mo(a)]} a venerdì ${dd(z)} ${MM[mo(z)]}`;
+const T0=t('2027-01-04'),W=364*DAY,x=s=>(t(s)-T0)/W*100,w=(a,z)=>x(z)-x(a)+300/364;
+D.forEach(c=>{c.k=S[c.s];c.f=Object.keys(F).find(f=>F[f][3].includes(c.n))||'alt';c.w=Math.round((t(c.z)-t(c.a)+3*DAY)/(7*DAY));c.i=c.g.slice(-3)});
+const col=c=>`--c:${F[c.f][1]};--t:${F[c.f][2]}`;
 const now=new Date(),oggi=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-let st={c:'',s:'',q:'',p:false};
-try{st={...st,...JSON.parse(localStorage.getItem('corsi27')||'{}')}}catch(e){}
+let st={c:'',s:'',q:'',p:false,f:'',v:'mese'},M=now.getFullYear()===2027?now.getMonth():0,vis=[],aperto='';
+try{const o=JSON.parse(localStorage.getItem('corsi27')||'{}');for(const k in st)if(typeof o[k]===typeof st[k])st[k]=o[k];if(!F[st.f])st.f='';if(!['mese','anno','elenco'].includes(st.v))st.v='mese';if(!K.includes(st.c))st.c=''}catch(e){}
 
-const shade=PAUSE.map(p=>`<s style="left:${x(p[0])}%;width:${w(p[0],p[1])}%"></s>`).join('');
-$('g').innerHTML=`<div class="mon"><span></span><div>${MM.map((m,i)=>`<i style="left:${i?x(`2027-${String(i+1).padStart(2,'0')}-01`):0}%">${m.slice(0,3)}</i>`).join('')}</div></div>`+K.map(k=>{
-  const ends=[];
-  const h=D.filter(c=>c.k===k).map(c=>{let r=ends.findIndex(e=>e<c.a);if(r<0)r=ends.length;ends[r]=c.z;
-    return `<button data-g="${c.g}" style="left:${x(c.a)}%;width:${w(c.a,c.z)}%;top:${4+r*20}px" title="${c.n}, ${per(c.a,c.z)}" aria-label="${c.n}, ${sede(k)}, ${per(c.a,c.z)}"></button>`}).join('');
-  return `<div class="lane"><b title="${sede(k)}">${k}</b><div class="tr${ends.length>1?' two':''}">${shade}${h}</div></div>`}).join('');
-
-$('ch').innerHTML=['',...K].map(k=>`<button data-k="${k}" title="${k?N[k]:'Tutti'}">${k||'Tutti'}</button>`).join('');
+$('ch').innerHTML=['',...K].map(k=>`<button class="k" data-k="${k}" aria-label="${k?N[k]:'Tutti'}" title="${k?N[k]:'Tutti'}">${k||'Tutti'}</button>`).join('');
+$('lg').innerHTML=Object.entries(F).map(([k,f])=>`<button data-f="${k}" style="--c:${f[1]};--t:${f[2]}"><i></i>${f[0]}</button>`).join('');
 $('sd').innerHTML='<option value="">Tutte le sedi</option>'+K.map(k=>`<option value="${k}">${sede(k)}</option>`).join('');
-
-$('l').innerHTML=MM.map((m,i)=>{
-  const it=[...D.filter(c=>mo(c.a)===i).map(c=>({a:c.a,h:`<article class="c" id="r${c.g}" data-g="${c.g}"><time datetime="${c.a}">${per(c.a,c.z)}</time><div><h3>${c.n}</h3><small>${sede(c.k)}, ${c.d} discenti, GIF ${c.g}</small>${VER[c.g]?`<em>${VER[c.g]}</em>`:''}</div>${c.p?`<div class="p">${K.map((k,j)=>`<span data-k="${k}" class="${c.p[j]?'':'z'}">${k} <b>${c.p[j]||'–'}</b></span>`).join('')}</div>`:'<p class="gr">Personale secondo carenze piante organiche, da graduatoria regionale</p>'}</article>`})),
-   ...PAUSE.filter(p=>mo(p[0])===i).map(p=>({a:p[0],h:`<p class="st">${per(p[0],p[1])}: nessun corso${p[2]?`, ${p[2]}`:''}</p>`}))].sort((a,b)=>a.a<b.a?-1:1);
-  return it.length?`<section class="m"><h2>${m[0].toUpperCase()+m.slice(1)}</h2>${it.map(o=>o.h).join('')}</section>`:''}).join('');
-
+const m1=i=>`2027-${String(i+1).padStart(2,'0')}-01`;
+$('g').innerHTML=`<div class="mon"><span></span><div>${MM.map((m,i)=>`<button data-m="${i}" style="left:${i?x(m1(i)):0}%">${m.slice(0,3)}</button>`).join('')}</div></div>`+K.map(k=>{const ends=[];
+  const h=D.filter(c=>c.k===k).map(c=>{let r=ends.findIndex(e=>e<c.a);if(r<0)r=ends.length;ends[r]=c.z;
+    return `<button data-o="${c.i}" style="${col(c)};left:${x(c.a)}%;width:${w(c.a,c.z)}%;top:${4+r*36}px" title="${c.n}, ${per(c.a,c.z)}" aria-label="${c.n}, ${sede(k)}, ${per(c.a,c.z)}"></button>`}).join('');
+  return `<div class="lane"><b title="${sede(k)}">${k}</b><div class="tr${ends.length>1?' two':''}">${PAUSE.map(p=>`<s style="left:${x(p[0])}%;width:${w(p[0],p[1])}%"></s>`).join('')}${h}</div></div>`}).join('');
+const celle=c=>c.p?`<span class="p">${K.map((k,j)=>`<span data-k="${k}" class="${c.p[j]?'':'z'}${k===st.c?' me':''}">${k} <b>${c.p[j]||'–'}</b></span>`).join('')}</span>`:'<span class="gr">Personale secondo carenze piante organiche, da graduatoria regionale</span>';
+$('l').innerHTML=MM.map((m,i)=>{const it=D.filter(c=>mo(c.a)===i);return it.length?`<section class="m"><h3>${up(m)}</h3>${it.map(c=>`<button class="c" data-o="${c.i}" style="${col(c)}"><b>${per(c.a,c.z)}</b><span><strong><i></i>${c.n}</strong><small>${sede(c.k)}, ${c.d} discenti, GIF ${c.g}</small></span>${celle(c)}</button>`).join('')}</section>`:''}).join('');
 const tot=K.map((k,j)=>[k,D.reduce((s,c)=>s+(c.p?c.p[j]:0),0)]).sort((a,b)=>b[1]-a[1]);
 $('bars').innerHTML=tot.map(([k,v])=>`<div class="b" data-k="${k}"><span>${N[k]}</span><i style="width:${v/tot[0][1]*100}%"></i><b>${v}</b></div>`).join('');
 
+const posti=c=>!c.p?'graduatoria':st.c?`${c.p[K.indexOf(st.c)]} ${c.p[K.indexOf(st.c)]===1?'posto':'posti'}`:`${c.d} posti`;
 const nq=s=>s.toLowerCase().replace(/[\s.]/g,'');
-let vis=[];
+function mese(){
+  const n=MM.map((_,i)=>vis.filter(c=>mo(c.a)<=i&&mo(c.z)>=i).length);
+  $('ms').innerHTML=MM.map((m,i)=>`<button data-m="${i}" class="${n[i]?'':'no'}" aria-pressed="${i===M}" aria-label="${m}, ${n[i]} corsi">${m.slice(0,3)}<small>${n[i]||'–'}</small></button>`).join('');
+  $('mt').textContent=`${up(MM[M])} 2027`;$('mp').disabled=!M;$('mn').disabled=M===11;
+  let h=`<div class="d5 dn">${GG.map(g=>`<span>${g}</span>`).join('')}</div>`,tt=0;
+  for(let l=T0-7*DAY;l<=t('2027-12-27');l+=7*DAY){const g=[0,1,2,3,4].map(i=>iso(l+i*DAY));
+    if(!g.some(s=>s.startsWith('2027')&&mo(s)===M))continue;
+    const ev=vis.filter(c=>c.a<=g[0]&&c.z>=g[4]),pz=PAUSE.find(p=>p[0]<=g[0]&&p[1]>=g[4]);tt+=ev.length;
+    h+=`<div class="w"><div class="d5">${g.map(s=>`<span class="${mo(s)===M?'':'o'}${s===oggi?' td':''}"><b>${dd(s)}</b></span>`).join('')}</div>${ev.map(c=>`<button class="e" data-o="${c.i}" style="${col(c)}"><span><b>${c.n}</b><small>${sede(c.k)}${c.w>1?`, settimana ${Math.round((l-t(c.a))/(7*DAY))+1} di ${c.w}`:''}</small></span><em>${posti(c)}</em></button>`).join('')}${pz?`<div class="pz">Nessun corso${pz[2]?`: ${pz[2]}`:''}</div>`:''}</div>`}
+  if(!tt){const s=vis.find(c=>mo(c.a)>M)||vis[0];h=`<p class="vu">Nessun corso a ${MM[M]}${vis.length<56?' con questi filtri':''}.</p>`+(s?`<button class="bt" data-m="${mo(s.a)}" style="margin:8px 0 14px">Vai a ${MM[mo(s.a)]}</button>`:'')+h}
+  $('mc').innerHTML=h}
 function draw(){
-  const j=K.indexOf(st.c),q=nq(st.q),any=st.c||st.s||q||st.p;
-  vis=D.filter(c=>(!st.c||!c.p||c.p[j])&&(!st.s||c.k===st.s)&&(!q||nq(c.n+c.g).includes(q))&&(!st.p||c.z>=oggi));
-  const ok=new Set(vis.map(c=>c.g));
-  document.querySelectorAll('.c').forEach(e=>e.hidden=!ok.has(e.dataset.g));
-  document.querySelectorAll('.st').forEach(e=>e.hidden=!!any);
-  document.querySelectorAll('.m').forEach(e=>e.hidden=!e.querySelector(':scope>:not(h2):not([hidden])'));
-  document.querySelectorAll('.tr button').forEach(e=>{e.className=any?(ok.has(e.dataset.g)?'on':'off'):''});
-  document.querySelectorAll('#ch button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===st.c));
-  document.querySelectorAll('.p span,.b').forEach(e=>e.classList.toggle('me',!!st.c&&e.dataset.k===st.c));
-  $('em').hidden=!!vis.length;
-  const nc=vis.length+(vis.length===1?' corso':' corsi');
-  if(st.c){const po=vis.reduce((s,c)=>s+(c.p?c.p[j]:0),0),gr=vis.filter(c=>!c.p).length;
-    $('n').textContent=`${N[st.c]}: ${nc}, ${po} ${po===1?'posto assegnato':'posti assegnati'}${gr?`. ${gr} ${gr===1?'corso è':'corsi sono'} a graduatoria regionale`:''}`}
-  else $('n').textContent=`${nc}, ${vis.reduce((s,c)=>s+c.d,0)} discenti`;
-  try{localStorage.setItem('corsi27',JSON.stringify(st))}catch(e){}
+  const j=K.indexOf(st.c),q=nq(st.q),nf=!!st.f+!!st.s+!!q+st.p;
+  vis=D.filter(c=>(!st.c||!c.p||c.p[j])&&(!st.s||c.k===st.s)&&(!st.f||c.f===st.f)&&(!q||nq(c.n+c.g).includes(q))&&(!st.p||c.z>=oggi));
+  const ok=new Set(vis.map(c=>c.i));
+  all('.c').forEach(e=>e.hidden=!ok.has(e.dataset.o));all('.m').forEach(e=>e.hidden=!e.querySelector('.c:not([hidden])'));
+  all('.tr button').forEach(e=>e.classList.toggle('off',!ok.has(e.dataset.o)));
+  all('#ch button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===st.c));all('#lg button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===st.f));
+  all('#l .p span,.b').forEach(e=>e.classList.toggle('me',!!st.c&&e.dataset.k===st.c));
+  all('[data-v]').forEach(e=>e.setAttribute('aria-selected',e.dataset.v===st.v));['mese','anno','elenco'].forEach(v=>$('v-'+v).hidden=v!==st.v);
+  $('em').hidden=!!vis.length;$('rs').hidden=!nf&&!st.c;$('dts').textContent='Filtra per tipo di corso, sede o nome'+(nf?` (${nf} ${nf===1?'attivo':'attivi'})`:'');
+  const nc=vis.length+(vis.length===1?' corso':' corsi'),po=vis.reduce((s,c)=>s+(c.p?c.p[j]:0),0),gr=vis.filter(c=>!c.p).length;
+  $('n').textContent=st.c?`${N[st.c]}: ${nc}, ${po} ${po===1?'posto':'posti'}${gr?`, ${gr} a graduatoria`:''}`:`${nc}, ${vis.reduce((s,c)=>s+c.d,0).toLocaleString('it',{useGrouping:'always'})} discenti`;
+  const p=vis.find(c=>c.a>=oggi);$('nx').hidden=!p;if(p){$('nx').dataset.o=p.i;$('nx').textContent=`Prossimo: ${p.n}, ${per(p.a,p.z)}`}
+  mese();try{localStorage.setItem('corsi27',JSON.stringify(st))}catch(e){}
 }
-$('sd').value=st.s;$('q').value=st.q;$('pa').checked=st.p;
-$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.c=b.dataset.k;draw()}});
-$('sd').addEventListener('change',e=>{st.s=e.target.value;draw()});
-$('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
-$('pa').addEventListener('change',e=>{st.p=e.target.checked;draw()});
-$('g').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  const r=$('r'+b.dataset.g);if(r.hidden){st={c:'',s:'',q:'',p:false};$('sd').value='';$('q').value='';$('pa').checked=false;draw()}
-  document.querySelectorAll('.hit').forEach(h=>h.classList.remove('hit'));r.classList.add('hit');r.scrollIntoView({block:'center'})});
-$('cp').addEventListener('click',async()=>{const j=K.indexOf(st.c);
-  const t=vis.map(c=>`${per(c.a,c.z)}: ${c.n} (${sede(c.k)}), ${c.p?(st.c?`${N[st.c]} ${c.p[j]}`:`${c.d} discenti`):'graduatoria regionale'}, GIF ${c.g}`).join('\n');
-  try{await navigator.clipboard.writeText(t);$('cp').textContent='Copiato'}catch(e){$('cp').textContent='Copia non riuscita'}
-  setTimeout(()=>$('cp').textContent='Copia elenco',1800)});
-draw();
+const testo=c=>`${c.n}, ${per(c.a,c.z)} 2027\nSede: ${sede(c.k)}\n${c.p?(st.c?`Posti ${N[st.c]}: ${c.p[K.indexOf(st.c)]}`:`Discenti: ${c.d}`):`Discenti: ${c.d}, da graduatoria regionale`}\nGIF ${c.g}`;
+function scheda(i){
+  const c=D.find(c=>c.i===i);if(!c)return;aperto=i;
+  const j=K.indexOf(st.c),alt=D.filter(o=>o.n===c.n&&o!==c),pos=vis.indexOf(c),pr=vis[pos-1],su=pos<0?null:vis[pos+1],fine=iso(t(c.z)+DAY).replace(/-/g,'');
+  $('dg').innerHTML=`<div class="dh" style="${col(c)}"><div><h2 id="dn">${c.n}</h2>${F[c.f][0]}</div><button data-x aria-label="Chiudi">×</button></div><div class="db">
+  ${st.c?`<p class="mine">${N[st.c]}: ${!c.p?'nessuna quota, si va a graduatoria regionale':c.p[j]?`<b>${c.p[j]}</b> ${c.p[j]===1?'posto':'posti'}`:'nessun posto assegnato'}</p>`:''}
+  <dl><dt>Quando</dt><dd>${lungo(c.a,c.z)}${c.w>1?` (${c.w} settimane)`:''}</dd><dt>Sede</dt><dd>${sede(c.k)}</dd><dt>Discenti</dt><dd>${c.d}</dd><dt>Numero GIF</dt><dd>${c.g}</dd></dl>
+  ${VER[c.g]?`<p class="wa">${VER[c.g]}</p>`:''}<div><p class="lb">Posti per Comando</p>${celle(c)}</div>
+  ${alt.length?`<div><p class="lb">Altre date dello stesso corso</p><div class="chips">${alt.map(o=>`<button data-o="${o.i}">${per(o.a,o.z)}, ${o.k==='DIR'?'Direzione':N[o.k]}</button>`).join('')}</div></div>`:''}
+  <div class="fx"><a class="bt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Corso '+c.n)}&dates=${c.a.replace(/-/g,'')}/${fine}&details=${encodeURIComponent('GIF '+c.g)}&location=${encodeURIComponent(sede(c.k))}">Google Calendar</a>${SITO?'<button class="bt" data-ics>Altro calendario</button>':''}<button class="bt" data-cp>Copia dettagli</button></div>
+  <div class="fx"><button class="bt" ${pr?`data-o="${pr.i}"`:'disabled'}>‹ Precedente</button><button class="bt" ${su?`data-o="${su.i}"`:'disabled'}>Successivo ›</button></div></div>`;
+  if(!$('dg').open)$('dg').showModal();$('dg').scrollTop=0}
+// La scheda aperta sta nell'indirizzo (#corso-038): si può inviare il link e il tasto indietro la chiude.
+function rotta(){const m=/^#corso-(\d{3})$/.exec(location.hash);if(m)scheda(m[1]);else{aperto='';if($('dg').open)$('dg').close()}}
+const apri=i=>{if(aperto)location.replace('#corso-'+i);else location.hash='corso-'+i};
+const chiudi=()=>location.replace('#calendario');
+async function copia(b,s){const o=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='Copiato'}catch(e){b.textContent='Copia non riuscita'}setTimeout(()=>b.textContent=o,1600)}
+function ics(c){const u=s=>s.replace(/-/g,''),b=new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UILFP VVF FC//Corsi 2027//IT','BEGIN:VEVENT',`UID:${c.g}@uilfp-vvf-fc`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART;VALUE=DATE:${u(c.a)}`,`DTEND;VALUE=DATE:${u(iso(t(c.z)+DAY))}`,`SUMMARY:Corso ${c.n}`,`LOCATION:${sede(c.k)}`,`DESCRIPTION:GIF ${c.g}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=`corso-${c.i}.ics`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+document.addEventListener('click',e=>{
+  if(e.target===$('dg'))return chiudi();
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.o)apri(d.o);else if('x'in d)chiudi();else if('cp'in d)copia(b,testo(D.find(c=>c.i===aperto)));else if('ics'in d)ics(D.find(c=>c.i===aperto));
+  else if(d.m){M=+d.m;st.v='mese';draw()}else if(d.v){st.v=d.v;draw();if(d.v==='anno')$('gs').scrollLeft=Math.max(0,x(m1(M))/100*1060-20)}
+  else if('k'in d){st.c=d.k;draw()}else if(d.f){st.f=st.f===d.f?'':d.f;draw()}});
+$('dg').addEventListener('cancel',e=>{e.preventDefault();chiudi()});
+$('mp').addEventListener('click',()=>{M--;draw()});$('mn').addEventListener('click',()=>{M++;draw()});
+const campi=()=>{$('sd').value=st.s;$('q').value=st.q;$('pa').checked=st.p};
+$('rs').addEventListener('click',()=>{Object.assign(st,{c:'',s:'',q:'',p:false,f:''});campi();draw()});
+$('sd').addEventListener('change',e=>{st.s=e.target.value;draw()});$('q').addEventListener('input',e=>{st.q=e.target.value;draw()});$('pa').addEventListener('change',e=>{st.p=e.target.checked;draw()});
+$('cp').addEventListener('click',e=>copia(e.currentTarget,vis.map(c=>`${per(c.a,c.z)}: ${c.n} (${sede(c.k)}), ${posti(c)}, GIF ${c.g}`).join('\n')));
+addEventListener('hashchange',rotta);
+campi();draw();rotta();
 }
 </script></body></html>
