@@ -10,10 +10,11 @@
 *{box-sizing:border-box;min-width:0}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
 .band{padding:28px max(5vw,16px)}.in{max-width:1160px;margin:auto}
-h1,h2,h3,p{margin:0}h2,h3{color:var(--navy)}h2{font-size:26px;line-height:1.15}.j{text-align:justify;hyphens:manual;text-wrap:pretty}
+h1,h2,h3,p{margin:0}h2,h3{color:var(--navy)}h2{font-size:26px;line-height:1.15}.j{text-align:justify;hyphens:manual}
 button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<style>.skip{position:absolute;left:-999px;top:0;z-index:9;background:#002060;color:#fff;padding:12px 18px}.skip:focus{left:0}</style><a class="skip" href="#contenuto">Vai al contenuto</a>
 <style>
   header.letterhead{background:#fff;border-bottom:1px solid var(--line)}
   .wrap{max-width:1160px;margin:auto}.lh{display:flex;align-items:center;gap:18px;padding:18px 0 14px}
@@ -35,12 +36,12 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
       <h1><b>U</b>nione <b>I</b>taliana <b>L</b>avoratori <b>F</b>unzione <b>P</b>ubblica</h1>
       <p class="sub">Segreteria Provinciale Vigili del Fuoco Forlì-Cesena</p>
       <div class="rule"></div>
-      <div class="contacts">Via Farini n. 62 – 00184 Roma · <a href="https://www.uilpavvf.com" target="_blank" rel="noopener">www.uilpavvf.com</a></div>
+      <div class="contacts">Via Farini n. 62 – 00184 Roma · <a href="mailto:vigilidelfuoco@uilfpvvf.it">vigilidelfuoco@uilfpvvf.it</a></div>
     </div>
   </div>
   <div class="bar"></div>
 </header>
-<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="index.html">Invio PEC</a><a href="corsi-2027.html" aria-current=page>Corsi 2027</a></div></nav>
+<nav class="nv" aria-label="Pagine del sito"><div class="wrap"><a href="index.html">Invio PEC</a><a href="formazione.html">Formazione</a><a href="corsi-2027.html" aria-current="page">Corsi 2027</a></div></nav>
 <style>
 #top{background:var(--navy);color:#fff;padding-block:22px}#top h2{color:#fff;font-size:clamp(30px,5vw,42px);line-height:1.05}#top p{margin-top:8px;max-width:64ch}
 #f{display:grid;gap:14px}
@@ -96,11 +97,11 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:va
 .gr{font-size:14px;color:var(--mut)}
 @media(max-width:860px){.c{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main class="band" style="padding-block:22px"><div class="in">
-<div class="tabs" role="tablist" aria-label="Vista"><button role="tab" data-v="mese">Mese</button><button role="tab" data-v="anno">Anno</button><button role="tab" data-v="elenco">Elenco</button></div>
-<div id="v-mese"><div id="ms" role="group" aria-label="Mesi"></div><div class="mh"><button class="bt" id="mp" aria-label="Mese precedente">‹</button><h3 id="mt" aria-live="polite"></h3><button class="bt" id="mn" aria-label="Mese successivo">›</button></div><div id="mc"></div></div>
-<div id="v-anno"><p class="gr j" style="margin-bottom:10px">Una riga per ogni sede che organizza. Tocca un blocco per aprire il corso, il nome di un mese per vederlo in dettaglio. Scorri di lato per tutto l’anno.</p><div class="scroll" id="gs" tabindex="0" aria-label="Calendario annuale per sede"><div id="g"></div></div></div>
-<div id="v-elenco"><div style="margin-bottom:14px"><button class="bt" id="cp">Copia elenco</button></div><div id="l"></div><p id="em">Nessun corso con questi filtri.</p></div>
+<main id="contenuto" class="band" style="padding-block:22px"><div class="in">
+<div class="tabs" role="tablist" aria-label="Vista"><button role="tab" id="t-mese" aria-controls="v-mese" data-v="mese">Mese</button><button role="tab" id="t-anno" aria-controls="v-anno" data-v="anno">Anno</button><button role="tab" id="t-elenco" aria-controls="v-elenco" data-v="elenco">Elenco</button></div>
+<div id="v-mese" role="tabpanel" aria-labelledby="t-mese"><div id="ms" role="group" aria-label="Mesi"></div><div class="mh"><button class="bt" id="mp" aria-label="Mese precedente">‹</button><h3 id="mt" aria-live="polite"></h3><button class="bt" id="mn" aria-label="Mese successivo">›</button></div><div id="mc"></div></div>
+<div id="v-anno" role="tabpanel" aria-labelledby="t-anno"><p class="gr j" style="margin-bottom:10px">Una riga per ogni sede che organizza. Tocca un blocco per aprire il corso, il nome di un mese per vederlo in dettaglio. Scorri di lato per tutto l’anno.</p><div class="scroll" id="gs" tabindex="0" aria-label="Calendario annuale per sede"><div id="g"></div></div></div>
+<div id="v-elenco" role="tabpanel" aria-labelledby="t-elenco"><div style="margin-bottom:14px"><button class="bt" id="cp">Copia elenco</button></div><div id="l"></div><p id="em">Nessun corso con questi filtri.</p></div>
 </div></main>
 <style>
 .b{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center;padding:4px 0}.b i{display:block;height:22px;background:var(--navy)}.b.me i{background:#2e8b3d}.b b{text-align:right}
@@ -112,12 +113,12 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:va
 <p class="j">Per due corsi di ottobre il calendario annuale e le tabelle per sede sono invertiti. Qui è riportata la sede delle tabelle, dove compare il numero GIF.</p>
 <p class="j"><b>AER3 MOD., 11–15 ottobre:</b> Forlì‑Cesena nelle tabelle, Parma nel calendario.</p>
 <p class="j"><b>EST.AEROP., 25–29 ottobre:</b> Parma nelle tabelle, Forlì‑Cesena nel calendario.</p>
-<p class="gr j">Dati dalla nota della Direzione regionale prot. 43821 del 21 dicembre 2026. I numeri GIF iniziano con 2026 anche se i corsi sono del 2027: sono trascritti come nell’originale. La Direzione centrale per la formazione può ancora modificare il programma in fase di approvazione.</p></div>
+<p class="gr j">Dati dalla <a href="circolare-formazione-2027.html">nota della Direzione regionale prot. 43821 del 21 dicembre 2026</a>. I numeri GIF iniziano con 2026 anche se i corsi sono del 2027: sono trascritti come nell’originale. La Direzione centrale per la formazione può ancora modificare il programma in fase di approvazione.</p></div>
 </div></section>
 <style>footer{text-align:center;padding:18px 16px 28px;color:var(--mut);font-size:13px}footer img{width:260px;max-width:70%;height:auto;display:block;margin:0 auto 8px}</style>
 <footer>
   <img src="img/obiettivo-salute.jpg" alt="Obiettivo Salute">
-  FP Vigili del Fuoco rappresentativa della UIL PA Vigili del Fuoco · Forlì-Cesena
+  UIL FP Vigili del Fuoco · Forlì-Cesena
 </footer>
 
 <style>
@@ -255,7 +256,7 @@ function draw(){
   all('.tr button').forEach(e=>e.classList.toggle('off',!ok.has(e.dataset.o)));
   all('#ch button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===st.c));all('#lg button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.f===st.f));
   all('#l .p span,.b').forEach(e=>e.classList.toggle('me',!!st.c&&e.dataset.k===st.c));
-  all('[data-v]').forEach(e=>e.setAttribute('aria-selected',e.dataset.v===st.v));['mese','anno','elenco'].forEach(v=>$('v-'+v).hidden=v!==st.v);
+  all('[data-v]').forEach(e=>{e.setAttribute('aria-selected',e.dataset.v===st.v);e.tabIndex=e.dataset.v===st.v?0:-1});['mese','anno','elenco'].forEach(v=>$('v-'+v).hidden=v!==st.v);
   $('em').hidden=!!vis.length;$('rs').hidden=!nf&&!st.c;$('dts').textContent='Filtra per tipo di corso, sede o nome'+(nf?` (${nf} ${nf===1?'attivo':'attivi'})`:'');
   const nc=vis.length+(vis.length===1?' corso':' corsi'),po=vis.reduce((s,c)=>s+(c.p?c.p[j]:0),0),gr=vis.filter(c=>!c.p).length;
   $('n').textContent=st.c?`${N[st.c]}: ${nc}, ${po} ${po===1?'posto':'posti'}${gr?`, ${gr} a graduatoria`:''}`:`${nc}, ${vis.reduce((s,c)=>s+c.d,0).toLocaleString('it',{useGrouping:'always'})} discenti`;
@@ -293,6 +294,7 @@ const campi=()=>{$('sd').value=st.s;$('q').value=st.q;$('pa').checked=st.p};
 $('rs').addEventListener('click',()=>{Object.assign(st,{c:'',s:'',q:'',p:false,f:''});campi();draw()});
 $('sd').addEventListener('change',e=>{st.s=e.target.value;draw()});$('q').addEventListener('input',e=>{st.q=e.target.value;draw()});$('pa').addEventListener('change',e=>{st.p=e.target.checked;draw()});
 $('cp').addEventListener('click',e=>copia(e.currentTarget,vis.map(c=>`${per(c.a,c.z)}: ${c.n} (${sede(c.k)}), ${posti(c)}, GIF ${c.g}`).join('\n')));
+document.querySelector('.tabs').addEventListener('keydown',e=>{const o=['mese','anno','elenco'],n={ArrowRight:1,ArrowLeft:-1}[e.key];if(n){st.v=o[(o.indexOf(st.v)+n+3)%3];draw();$('t-'+st.v).focus()}});
 addEventListener('hashchange',rotta);
 campi();draw();rotta();
 }
